@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\usepackage{rotating}
 \usepackage[hidelinks]{hyperref}
 \input{tables/values.tex}
 \input{tables/values_extra.tex}
@@ -10,7 +11,7 @@
 \input{tables/values_deep.tex}
 \input{tables/values_ckd.tex}
 
-\title{Minority-Class Elimination in Budget-Split Differentially Private\\Histogram Synthesis for Small Clinical Datasets}
+\title{Minority-Class Elimination in Budget-Split\\Differentially Private Histogram Synthesis\\for Small Clinical Datasets}
 \author{Siva Rama Surya Nandh Amalakanti\\ \small Independent Researcher, Kakinada, India\\ \small ORCID: \url{https://orcid.org/0009-0008-7691-231X}\\ \small \texttt{asrsn.cse@gmail.com}}
 \date{}
 
@@ -18,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-Differentially private (DP) synthetic data is often proposed for sharing small clinical datasets, and prior work has shown that DP synthesis can distort minority classes. We give an exact account of when the minority class is lost in class-conditional histogram synthesis, where a per-fit budget $\varepsilon$ is divided between a class histogram and $F$ feature histograms. Under an equal split, the probability that Laplace noise eliminates the minority count $m$ is exactly $\tfrac12 e^{-x}$ with $x=m\varepsilon/(2(F+1))$; simulations matched this to within \elimMaxDiff{} in \nElimConditions{} settings. Keeping it below $\alpha$ requires $m\ge 2(F+1)\ln(1/(2\alpha))/\varepsilon$, about 97 minority records for $F=20$, $\varepsilon=1$ and $\alpha=0.05$. Single-class synthetic datasets are a downstream symptom whose frequency also depends on the synthetic sample size and the smoothing constant: on chronic kidney disease at $\varepsilon=1$ the minority count was eliminated in \ckdElimOne{} of fits, while single-class samples fell from \ckdCollapseOneX{} to \ckdCollapseTwentyX{} as the synthetic sample grew twentyfold. A closed-form approximation predicted single-class rates across six public clinical datasets ($r=\cfR$, slope \cfSlope). Giving half the budget to the class histogram reduced class-proportion error but increased feature-marginal error on all six datasets and lowered synthetic-data AUROC in \pairedBWorse{} of \pairedBTotal{} comparisons. At these sample sizes, synthetic-only training rarely beat a no-information baseline. The same reasoning suggests a substantial elimination risk for the Gaussian one-way class measurement in MST.
+Differentially private (DP) synthetic data is often proposed for sharing small clinical datasets, and prior work has shown that DP synthesis can distort minority classes. We give an exact account of when the minority class is lost in class-conditional histogram synthesis, where a per-fit budget $\varepsilon$ is divided between a class histogram and $F$ feature histograms. Under an equal split, the probability that Laplace noise eliminates the minority count $m$ is exactly $\tfrac12 e^{-x}$ with $x=m\varepsilon/(2(F+1))$; simulations matched this to within \elimMaxDiff{} in \nElimConditions{} settings. Keeping it below $\alpha$ requires $m\ge 2(F+1)\ln(1/(2\alpha))/\varepsilon$, about 97 minority records for $F=20$, $\varepsilon=1$ and $\alpha=0.05$. Single-class synthetic datasets are a downstream symptom whose frequency also depends on the synthetic sample size and the smoothing constant: on chronic kidney disease at $\varepsilon=1$ the minority count was eliminated with probability \ckdElimOne, while single-class samples fell from \ckdCollapseOneX{} to \ckdCollapseTwentyX{} as the synthetic sample grew twentyfold. A closed-form approximation predicted single-class rates across six public clinical datasets ($r=\cfR$, slope \cfSlope). Giving half the budget to the class histogram reduced class-proportion error but increased feature-marginal error on all six datasets and lowered synthetic-data AUROC in \pairedBWorse{} of \pairedBTotal{} comparisons. At these sample sizes, synthetic-only training rarely beat a no-information baseline. The same reasoning suggests a substantial elimination risk for the Gaussian one-way class measurement in MST.
 \end{abstract}
 
 \section{Introduction}
@@ -30,7 +31,7 @@ We make four contributions.
 \begin{itemize}
 \item We show that, under an equal budget split, the probability that noise eliminates the minority class count is exactly $\tfrac12 e^{-x}$, where $x$ is the minority count divided by the noise scale of the class histogram, and turn this into a pre-generation sample-size check.
 \item We separate this mechanism-level event from its downstream symptom, single-class synthetic data, give a closed-form approximation for the latter, and show how it depends on synthetic sample size and smoothing.
-\item We show that when both class counts are small relative to the noise, released class proportions become close to uniform, which links the two directions of distortion reported in prior work to a single quantity.
+\item We show that when both class counts are small relative to the noise, released class proportions become close to uniform, which links the two directions of distortion reported in prior work to the values of $x$ for the two classes.
 \item We measure the cost of preventing elimination by reallocating budget, and extend the analysis to Gaussian mechanisms with a testable prediction for MST.
 \end{itemize}
 
@@ -93,7 +94,7 @@ Mechanisms such as MST and AIM measure marginals with Gaussian noise under zero-
 
 \section{Results}
 \subsection{Elimination follows the exact formula}
-Across the \nElimConditions{} settings of allocation A at each dataset's smallest fraction, the simulated elimination rate differed from $\tfrac12e^{-x}$ by at most \elimMaxDiff{} (Figure~\ref{fig:elim}). On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, the minority count was eliminated in \ckdElimOne{} of fits.
+Across the \nElimConditions{} settings of allocation A at each dataset's smallest fraction, the simulated elimination rate differed from $\tfrac12e^{-x}$ by at most \elimMaxDiff{} (Figure~\ref{fig:elim}). On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, the minority count was eliminated with probability \ckdElimOne.
 
 \begin{figure}[t]
 \centering
@@ -119,7 +120,7 @@ Under allocation A, single-class synthetic datasets occurred on every dataset (T
 \label{fig:theory}
 \end{figure}
 
-Plotted against $x$, single-class rates under allocation A from all six datasets follow one decreasing curve below $\tfrac12 e^{-x}$ (Figure~\ref{fig:x}); in the \nAboveFive{} conditions of the main experiment with $x>5$ the highest observed rate was \maxRateAboveFive.
+Plotted against $x$, single-class rates under allocation A from all six datasets follow one decreasing curve below $\tfrac12 e^{-x}$ (Figure~\ref{fig:x}); no single-class sample occurred in any of the \nAboveFive{} conditions of the main experiment with $x>5$.
 
 \begin{figure}[t]
 \centering
@@ -129,13 +130,13 @@ Plotted against $x$, single-class rates under allocation A from all six datasets
 \end{figure}
 
 \subsection{Sensitivity to synthetic sample size and smoothing}
-On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, single-class samples occurred in \ckdCollapseOneX, \ckdCollapseFiveX{} and \ckdCollapseTwentyX{} of fits when the synthetic sample was one, five and twenty times the training size, while elimination stayed at \ckdElimOne{} (Figure~\ref{fig:elim}). With smoothing constants 0.1, 0.5 and 1 the single-class rate was \ckdSmoothLow, \ckdSmoothMid{} and \ckdSmoothHigh. Single-class frequencies are therefore properties of the full pipeline, whereas elimination is a property of the mechanism.
+On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, the probability of a single-class sample was \ckdCollapseOneX, \ckdCollapseFiveX{} and \ckdCollapseTwentyX{} when the synthetic sample was one, five and twenty times the training size, while elimination stayed at \ckdElimOne{} (Figure~\ref{fig:elim}). With smoothing constants 0.1, 0.5 and 1 the single-class rate was \ckdSmoothLow, \ckdSmoothMid{} and \ckdSmoothHigh. Single-class frequencies are therefore properties of the full pipeline, whereas elimination is a property of the mechanism.
 
 \subsection{Released class proportions}
 When the minority count was eliminated, the synthetic minority share averaged \ckdShareElim{} on chronic kidney disease (true share \ckdTrueShare) and \cervShareElim{} on cervical cancer (true share \cervTrueShare). At these budgets both class counts are dominated by noise, so the released proportion drifts toward one half, lowering the larger minority and raising the smaller one, as described in Section~3.4.
 
 \subsection{Preventing elimination costs feature fidelity}
-Synthetic class-proportion error ranged from \classErrAMin{} to \classErrAMax{} under A, \classErrBMin{} to \classErrBMax{} under B and \classErrCMin{} to \classErrCMax{} under C (Table~\ref{tab:fidelity}). Feature-marginal distance was higher under B than under A on \featTvBAboveA{} of \nFidelityDatasets{} datasets, and lower under C on \featTvCBelowA.
+Synthetic class-proportion error ranged from \classErrAMin{} to \classErrAMax{} under A, \classErrBMin{} to \classErrBMax{} under B and \classErrCMin{} to \classErrCMax{} under C (Table~\ref{tab:fidelity}). Feature-marginal distance was higher under B than under A on \featTvBAboveA{} of \nFidelityDatasets{} datasets, and lower under C than under A on \featTvCBelowA{} of \nFidelityDatasets.
 
 \begin{table}[t]
 \centering\small
@@ -147,12 +148,12 @@ Synthetic class-proportion error ranged from \classErrAMin{} to \classErrAMax{} 
 \subsection{Utility of synthetic-only training}
 Real-data models discriminated well on chronic kidney disease, heart disease and hepatitis and weakly on heart failure and the liver dataset; on cervical cancer even real-data models were close to chance (Table~\ref{tab:auroc}). Synthetic-only training retained some signal at $\varepsilon=4$ on the easier datasets, but on heart failure, the liver dataset and cervical cancer its AUROC stayed close to 0.5. Without class weights, real-data models beat the no-information Brier reference in \realUnwBeats{} of \realUnwCells{} dataset--fraction settings and synthetic-only models in \synUnwBeats{} of \synUnwCells{} settings. Random-forest results are in Appendix Table~\ref{tab:aurocrf}.
 
-\begin{table}[t]
+\begin{sidewaystable}
 \centering\small
 \caption{Logistic-regression AUROC on the test set (synthesis-only training for A/B/C): mean over data seeds and noise draws, with 95\% intervals from a two-level bootstrap over data seeds and test cases. All datasets, including chronic kidney disease, use the common pipeline.}
 \label{tab:auroc}
 \resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci2_LR.tex}}
-\end{table}
+\end{sidewaystable}
 
 \subsection{Allocation and downstream utility}
 On the five additional datasets (logistic regression, synthesis-only, $\varepsilon\in\{1,4\}$, all eligible fractions), allocation B had lower AUROC than A in \pairedBWorse{} of \pairedBTotal{} comparisons and higher in \pairedBBetter; allocation C had higher AUROC than A in \pairedCBetter{} and lower in \pairedCWorse. On chronic kidney disease, B had higher Brier than A in \ckdBWorse{} of \ckdPairedTotal{} fallback-excluded comparisons and C lower Brier in \ckdCBetter{} of \ckdPairedTotal. With augmentation, allocation differences were small and mostly inconclusive.
@@ -219,14 +220,15 @@ All datasets are available from the UCI Machine Learning Repository under CC BY 
 \bibitem{cervical} K. Fernandes, J. Cardoso and J. Fernandes. Cervical Cancer (Risk Factors) [Dataset]. UCI Machine Learning Repository, 2017. \url{https://doi.org/10.24432/C5Z310}
 \end{thebibliography}
 
+\clearpage
 \appendix
 \section{Additional results}
-\begin{table}[h]
+\begin{sidewaystable}
 \centering\small
 \caption{Random-forest AUROC on the test set, mean over data seeds with 95\% bootstrap interval over data seeds (chronic kidney disease from the original run).}
 \label{tab:aurocrf}
 \resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci_RF.tex}}
-\end{table}
+\end{sidewaystable}
 
 \begin{table}[h]
 \centering\small

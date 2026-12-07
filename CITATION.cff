@@ -1,0 +1,12 @@
+﻿cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Minority-class elimination in budget-split differentially private histogram synthesis: code and results"
+authors:
+  - family-names: Amalakanti
+    given-names: Siva Rama Surya Nandh
+    orcid: "https://orcid.org/0009-0008-7691-231X"
+    affiliation: "Independent Researcher, Kakinada, India"
+license: MIT
+repository-code: "https://github.com/AmalakantiSivaRamaSuryaNandh/dp-minority-elimination"
+version: 1.0.0
+date-released: 2026-12-07

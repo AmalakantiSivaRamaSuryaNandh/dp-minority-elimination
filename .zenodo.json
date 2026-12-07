@@ -1,0 +1,9 @@
+﻿{
+  "title": "Minority-class elimination in budget-split differentially private histogram synthesis: code and results",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Amalakanti, Siva Rama Surya Nandh", "affiliation": "Independent Researcher, Kakinada, India", "orcid": "0009-0008-7691-231X"}
+  ],
+  "license": "MIT",
+  "keywords": ["differential privacy", "synthetic data", "clinical data", "class imbalance", "histogram synthesis"]
+}

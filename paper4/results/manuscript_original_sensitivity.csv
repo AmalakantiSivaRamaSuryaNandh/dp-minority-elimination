@@ -1,0 +1,7 @@
+﻿check,seed,auroc,auprc,brier,accuracy_at_0_5,log_loss,scope
+missingness_indicators_only,11,0.8973333333333333,0.9356579364485027,0.1180589007433065,0.8375,0.3622216055774724,"Post-hoc collection-artifact diagnostic, not a selected primary model"
+permuted_training_labels,11,0.41533333333333333,0.6656613409500307,0.33034114398467057,0.45,0.9171081443855019,Negative control; true test labels were not used to train or select this model
+permuted_training_labels,23,0.53,0.6888879750771228,0.2883724646655753,0.5625,0.8071954634780738,Negative control; true test labels were not used to train or select this model
+permuted_training_labels,37,0.6233333333333333,0.7413152091618627,0.2513201031661473,0.6125,0.727196266472817,Negative control; true test labels were not used to train or select this model
+permuted_training_labels,53,0.48933333333333334,0.7216332888869705,0.3039092276331945,0.525,0.8556301242664877,Negative control; true test labels were not used to train or select this model
+permuted_training_labels,71,0.6066666666666667,0.7612296572922491,0.2575455220706594,0.5875,0.7196338892655421,Negative control; true test labels were not used to train or select this model

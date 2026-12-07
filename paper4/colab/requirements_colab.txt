@@ -1,0 +1,9 @@
+# CPU runner; Python 3.12 recommended.
+scikit-learn==1.6.1
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+jax[cpu]==0.12.1
+jaxlib==0.12.1
+mbi @ git+https://github.com/ryan112358/private-pgm.git@ca1f2869a563217f891fea65a2c5261697cebbcb
+matplotlib==3.10.8

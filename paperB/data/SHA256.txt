@@ -1,0 +1,45 @@
+
+Hash                                                             Path                                                                                   
+----                                                             ----                                                                                   
+D86F38FBB1F4C40C22C240127875D7A83A2F96238F7ED5A388E2277CFB79A742 D:\Research_v2\paperB\data\raw\cervical_cancer.zip                                     
+B17CD273DA9CE1CAA4710FCE80227EA454D4DBF9FCBC8E6A9121672751563ADC D:\Research_v2\paperB\data\raw\heart_disease.zip                                       
+F0739603E2F9573FFC7D509573CBF9BCB4CC889E4EEA0F35A75BEC68FC9163D7 D:\Research_v2\paperB\data\raw\heart_failure.zip                                       
+8573C2898714FB32EF8162291DCABD483A1BA9701123CAB262F5ACACE3112D87 D:\Research_v2\paperB\data\raw\hepatitis.zip                                           
+60E18FBFE7F84DAF58C178EA280BA5FE8DB7E2507AABCE01B57425B3B822CF0B D:\Research_v2\paperB\data\raw\ilpd.zip                                                
+8DF193AD5C9FF4288FB4C401EEF70DCD2CBDA404CE7F82AC74C68CFC960AB063 D:\Research_v2\paperB\data\raw\cervical_cancer\risk_factors_cervical_cancer.csv        
+9C6FD6DA312D211B92686E999D31472D9DF375E5961003D975E2B1B4ADFBA732 D:\Research_v2\paperB\data\raw\heart_disease\ask-detrano                               
+256CE8ACEBD722879C364199B4B62B94ABC9DD9373A0C15C7677508F1E1AAFD1 D:\Research_v2\paperB\data\raw\heart_disease\bak                                       
+A1D2A0369D138B45A761522E897F34DC49D779A1B8F7C323DD9732D632ECC83D D:\Research_v2\paperB\data\raw\heart_disease\cleve.mod                                 
+9278214845D1CF45CDCE6404038B232CE23DEDAF801709650712F6D145D1B7B7 D:\Research_v2\paperB\data\raw\heart_disease\cleveland.data                            
+EC7ED5AA4ED8321097808F47B836301C2A0C36F3BB09C40B8B43B622363E6B61 D:\Research_v2\paperB\data\raw\heart_disease\heart-disease.names                       
+B8E4BBD06B9BF9EC831C992BA397639F22815E525C43B489E1A6E75B3BE29A75 D:\Research_v2\paperB\data\raw\heart_disease\hungarian.data                            
+D41AF1035979B6068DD812C7ACF3533DFF92195F060B71B805D0CF476DC129CC D:\Research_v2\paperB\data\raw\heart_disease\Index                                     
+16D44B28CCB139D07509EE17F22C51FCD568CAEA8BEB607D1503E4A679133353 D:\Research_v2\paperB\data\raw\heart_disease\long-beach-va.data                        
+2A75652DB155D77B76C506B172848D73A58869CB707943474D265F8415DE6C4C D:\Research_v2\paperB\data\raw\heart_disease\new.data                                  
+A74B7EFA387BC9D108D7D0115D831FE9B414B29AE7124F331B622B4EFA0427C8 D:\Research_v2\paperB\data\raw\heart_disease\processed.cleveland.data                  
+D1AD108F785768CD3D7E82DC522E6F5A61EEA93CCCFB3A46EE8076F73FC3D796 D:\Research_v2\paperB\data\raw\heart_disease\processed.hungarian.data                  
+834A405CCF5B66AB4056BB77794ADC8DF0B7125186454C0A1D002D33C6C3B314 D:\Research_v2\paperB\data\raw\heart_disease\processed.switzerland.data                
+E7C93D8D0D2ACDADFA4C5E8DE768E2191E7F618B952E29623F1F0D5949FF6B8F D:\Research_v2\paperB\data\raw\heart_disease\processed.va.data                         
+B699122EF9F81FD06363083AB2646BCB225A3775ABE801EDB81C3093C8F92819 D:\Research_v2\paperB\data\raw\heart_disease\reprocessed.hungarian.data                
+FE1618A50EC2FC99F57EC1CA3FA93BD1FCAD93B9DAF92D49704476E3A3E4D0B2 D:\Research_v2\paperB\data\raw\heart_disease\switzerland.data                          
+01AE7CB6AB43A387B206F7127CE81869639D9D3076D447C12D7DF17AD583F954 D:\Research_v2\paperB\data\raw\heart_disease\WARNING                                   
+D7DD7D4E6988E0FD372CDE12807BB274EE7FFC9F806FB284E018B1FBCEB562A6 D:\Research_v2\paperB\data\raw\heart_disease\costs\heart-disease.cost                  
+3AB763060EE82642A50043F21CD6F2B5A6AF1AD27B879DE6737447B4DA415811 D:\Research_v2\paperB\data\raw\heart_disease\costs\heart-disease.delay                 
+1A760067BE382086895A6FE3BC6A4C1F532D5F06B4C201C6654FCE28AF73DAFE D:\Research_v2\paperB\data\raw\heart_disease\costs\heart-disease.expense               
+5304099521B34BA089857A8E1550221FC32F16D537CAE080848A6A958AA37770 D:\Research_v2\paperB\data\raw\heart_disease\costs\heart-disease.group                 
+2EABBF5BA4931BDAD358FB724D85F1145216179FAD6D969EB712612E24AB1EC5 D:\Research_v2\paperB\data\raw\heart_disease\costs\heart-disease.README                
+0F6A2A6E449C0897B66BB4AD6743052416B6D0FD1785D75DA2CBCBFE4E9721A3 D:\Research_v2\paperB\data\raw\heart_disease\costs\Index                               
+9C73CEA7468FF5D517801EC050FE9993DA5912FCE4B56F296F8DF3B38DD75912 D:\Research_v2\paperB\data\raw\heart_failure\heart_failure_clinical_records_dataset.csv
+9971F9D18ABB4FC9DD6749EEFB0F864B36FA7BDD59F54188C0B148A5C28214BC D:\Research_v2\paperB\data\raw\hepatitis\hepatitis.data                                
+D8ADA8CB753E2CBBA61BA7254C5A4F25A316E3F38CC77011A1EA6007C1C86E95 D:\Research_v2\paperB\data\raw\hepatitis\hepatitis.names                               
+71827315118DD8CE43B932EC39C2B4BC4F1C6E797CDA01E6110F84DFFD20285A D:\Research_v2\paperB\data\raw\hepatitis\Index                                         
+CF33BD51AEA605FC22726E35892948668C49D056BB8129282017408D41A8FB33 D:\Research_v2\paperB\data\raw\hepatitis\costs\hepatitis.cost                          
+F03BF9088205FABE233DF47B95799B315D0C608782CC750EF3E18FAB03BF73CE D:\Research_v2\paperB\data\raw\hepatitis\costs\hepatitis.delay                         
+64C32AE1B9EFA63F379A1DD0A033EB42C3A13DEECAB68285AA9C4994E1B46BF7 D:\Research_v2\paperB\data\raw\hepatitis\costs\hepatitis.expense                       
+184A051E1FBE9D124DE175219B77C82A42DF5EFD2D12B94E69D6941598B80DAE D:\Research_v2\paperB\data\raw\hepatitis\costs\hepatitis.group                         
+D034E3BAA67A017DE3E81B3A4E3B1BA97B65B29F3C35F655D670E7961A80556B D:\Research_v2\paperB\data\raw\hepatitis\costs\hepatitis.README                        
+F6532F29F5E4AE14D3CDB00B66B6A236F0CA0B1F2C98E9ADB4CBE688FEECB0CE D:\Research_v2\paperB\data\raw\hepatitis\costs\Index                                   
+84FEAC16488DE5CF89BD22BD802C77F25841FE93E9DDD32355683E94D46C3425 D:\Research_v2\paperB\data\raw\ilpd\Indian Liver Patient Dataset (ILPD).csv            
+
+
+

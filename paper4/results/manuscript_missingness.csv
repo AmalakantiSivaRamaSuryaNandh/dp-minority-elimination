@@ -1,0 +1,14 @@
+﻿Arm,Imputation seed,AUROC,AUPRC,Brier
+Masks only,,0.8986666666666666,0.9367690475596138,0.11806028097004728
+Values and native missing category,,1.0,1.0,0.00994515846636589
+Values with training-mode fill,,1.0,1.0,0.01685234521322197
+Values with training-donor fill,31,1.0,1.0,0.017259487131607236
+Donor-filled values plus explicit masks,31,0.9993333333333333,0.9996078431372549,0.011396923494560068
+Values with training-donor fill,41,1.0,1.0,0.014283142556117828
+Donor-filled values plus explicit masks,41,1.0,1.0,0.008182451516688055
+Values with training-donor fill,51,0.9993333333333333,0.9996078431372549,0.017717054359894634
+Donor-filled values plus explicit masks,51,0.998,0.9987996798719488,0.017248506926311132
+Values with training-donor fill,61,1.0,1.0,0.016447311964182674
+Donor-filled values plus explicit masks,61,1.0,1.0,0.01329631084967391
+Values with training-donor fill,71,1.0,1.0,0.017655477812641335
+Donor-filled values plus explicit masks,71,1.0,1.0,0.009450484427477642

@@ -1,0 +1,642 @@
+{
+  "heart_disease": {
+    "numeric": {
+      "age": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110
+      ],
+      "trestbps": [
+        0,
+        25,
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "chol": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500,
+        550,
+        600
+      ],
+      "thalach": [
+        0,
+        25,
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "oldpeak": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        4,
+        6,
+        10
+      ]
+    },
+    "categorical": {
+      "sex": [
+        "0",
+        "1"
+      ],
+      "cp": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "fbs": [
+        "0",
+        "1"
+      ],
+      "restecg": [
+        "0",
+        "1",
+        "2"
+      ],
+      "exang": [
+        "0",
+        "1"
+      ],
+      "slope": [
+        "1",
+        "2",
+        "3"
+      ],
+      "ca": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "thal": [
+        "3",
+        "6",
+        "7"
+      ]
+    },
+    "target": "num",
+    "exclude": [],
+    "source": "Fixed before running from clinical reference ranges and broad physiological limits; not computed from the data."
+  },
+  "heart_failure": {
+    "numeric": {
+      "age": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110
+      ],
+      "creatinine_phosphokinase": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        1000,
+        2000,
+        5000,
+        10000
+      ],
+      "ejection_fraction": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80
+      ],
+      "platelets": [
+        0,
+        100000,
+        150000,
+        200000,
+        250000,
+        300000,
+        400000,
+        500000,
+        1000000
+      ],
+      "serum_creatinine": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        5,
+        10,
+        20
+      ],
+      "serum_sodium": [
+        100,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        170
+      ]
+    },
+    "categorical": {
+      "anaemia": [
+        "0",
+        "1"
+      ],
+      "diabetes": [
+        "0",
+        "1"
+      ],
+      "high_blood_pressure": [
+        "0",
+        "1"
+      ],
+      "sex": [
+        "0",
+        "1"
+      ],
+      "smoking": [
+        "0",
+        "1"
+      ]
+    },
+    "target": "DEATH_EVENT",
+    "exclude": [
+      "time"
+    ],
+    "source": "Fixed before running from clinical reference ranges and broad physiological limits; not computed from the data."
+  },
+  "ilpd": {
+    "numeric": {
+      "Age": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ],
+      "TB": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        5,
+        10,
+        20,
+        50,
+        100
+      ],
+      "DB": [
+        0,
+        0.25,
+        0.5,
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "Alkphos": [
+        0,
+        100,
+        150,
+        200,
+        300,
+        500,
+        1000,
+        3000
+      ],
+      "Sgpt": [
+        0,
+        20,
+        40,
+        60,
+        100,
+        200,
+        500,
+        1000,
+        3000
+      ],
+      "Sgot": [
+        0,
+        20,
+        40,
+        60,
+        100,
+        200,
+        500,
+        1000,
+        5000
+      ],
+      "TP": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "ALB": [
+        0,
+        2,
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5,
+        6
+      ],
+      "AG_Ratio": [
+        0,
+        0.5,
+        0.75,
+        1,
+        1.25,
+        1.5,
+        2,
+        3
+      ]
+    },
+    "categorical": {
+      "Gender": [
+        "male",
+        "female"
+      ]
+    },
+    "target": "Selector",
+    "exclude": [],
+    "source": "Fixed before running from clinical reference ranges and broad physiological limits; not computed from the data."
+  },
+  "hepatitis": {
+    "numeric": {
+      "AGE": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "BILIRUBIN": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        3,
+        5,
+        10
+      ],
+      "ALK_PHOSPHATE": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        300,
+        500
+      ],
+      "SGOT": [
+        0,
+        20,
+        40,
+        60,
+        100,
+        200,
+        500,
+        1000
+      ],
+      "ALBUMIN": [
+        0,
+        2,
+        2.5,
+        3,
+        3.5,
+        4,
+        4.5,
+        7
+      ],
+      "PROTIME": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    "categorical": {
+      "SEX": [
+        "1",
+        "2"
+      ],
+      "STEROID": [
+        "1",
+        "2"
+      ],
+      "ANTIVIRALS": [
+        "1",
+        "2"
+      ],
+      "FATIGUE": [
+        "1",
+        "2"
+      ],
+      "MALAISE": [
+        "1",
+        "2"
+      ],
+      "ANOREXIA": [
+        "1",
+        "2"
+      ],
+      "LIVER_BIG": [
+        "1",
+        "2"
+      ],
+      "LIVER_FIRM": [
+        "1",
+        "2"
+      ],
+      "SPLEEN_PALPABLE": [
+        "1",
+        "2"
+      ],
+      "SPIDERS": [
+        "1",
+        "2"
+      ],
+      "ASCITES": [
+        "1",
+        "2"
+      ],
+      "VARICES": [
+        "1",
+        "2"
+      ],
+      "HISTOLOGY": [
+        "1",
+        "2"
+      ]
+    },
+    "target": "Class",
+    "exclude": [],
+    "source": "Fixed before running from clinical reference ranges and broad physiological limits; not computed from the data."
+  },
+  "cervical_cancer": {
+    "numeric": {
+      "Age": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90
+      ],
+      "Number of sexual partners": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        30
+      ],
+      "First sexual intercourse": [
+        0,
+        12,
+        14,
+        16,
+        18,
+        20,
+        25,
+        40
+      ],
+      "Num of pregnancies": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12
+      ],
+      "Smokes (years)": [
+        0,
+        1,
+        5,
+        10,
+        20,
+        40
+      ],
+      "Smokes (packs/year)": [
+        0,
+        1,
+        5,
+        10,
+        20,
+        40
+      ],
+      "Hormonal Contraceptives (years)": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        30
+      ],
+      "IUD (years)": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        20
+      ],
+      "STDs (number)": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "STDs: Number of diagnosis": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "STDs: Time since first diagnosis": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        25
+      ],
+      "STDs: Time since last diagnosis": [
+        0,
+        1,
+        2,
+        5,
+        10,
+        25
+      ]
+    },
+    "categorical": {
+      "Smokes": [
+        "0",
+        "1"
+      ],
+      "Hormonal Contraceptives": [
+        "0",
+        "1"
+      ],
+      "IUD": [
+        "0",
+        "1"
+      ],
+      "STDs": [
+        "0",
+        "1"
+      ],
+      "STDs:condylomatosis": [
+        "0",
+        "1"
+      ],
+      "STDs:cervical condylomatosis": [
+        "0",
+        "1"
+      ],
+      "STDs:vaginal condylomatosis": [
+        "0",
+        "1"
+      ],
+      "STDs:vulvo-perineal condylomatosis": [
+        "0",
+        "1"
+      ],
+      "STDs:syphilis": [
+        "0",
+        "1"
+      ],
+      "STDs:pelvic inflammatory disease": [
+        "0",
+        "1"
+      ],
+      "STDs:genital herpes": [
+        "0",
+        "1"
+      ],
+      "STDs:molluscum contagiosum": [
+        "0",
+        "1"
+      ],
+      "STDs:AIDS": [
+        "0",
+        "1"
+      ],
+      "STDs:HIV": [
+        "0",
+        "1"
+      ],
+      "STDs:Hepatitis B": [
+        "0",
+        "1"
+      ],
+      "STDs:HPV": [
+        "0",
+        "1"
+      ],
+      "Dx:Cancer": [
+        "0",
+        "1"
+      ],
+      "Dx:CIN": [
+        "0",
+        "1"
+      ],
+      "Dx:HPV": [
+        "0",
+        "1"
+      ],
+      "Dx": [
+        "0",
+        "1"
+      ]
+    },
+    "target": "Biopsy",
+    "exclude": [
+      "Hinselmann",
+      "Schiller",
+      "Citology"
+    ],
+    "source": "Fixed before running from clinical reference ranges and broad physiological limits; not computed from the data."
+  }
+}

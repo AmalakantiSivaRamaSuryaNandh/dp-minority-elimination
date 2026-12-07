@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,url}
+\usepackage[hidelinks]{hyperref}
+\input{tables/values.tex}
+\input{tables/values_extra.tex}
+\input{tables/values_mst.tex}
+\input{tables/values_deep.tex}
+\input{tables/values_ckd.tex}
+
+\title{Minority-Class Elimination in Budget-Split Differentially Private\\Histogram Synthesis for Small Clinical Datasets}
+\author{Siva Rama Surya Nandh Amalakanti\\ \small Independent Researcher, Kakinada, India\\ \small ORCID: \url{https://orcid.org/0009-0008-7691-231X}\\ \small \texttt{asrsn.cse@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Differentially private (DP) synthetic data is often proposed for sharing small clinical datasets, and prior work has shown that DP synthesis can distort minority classes. We give an exact account of when the minority class is lost in class-conditional histogram synthesis, where a per-fit budget $\varepsilon$ is divided between a class histogram and $F$ feature histograms. Under an equal split, the probability that Laplace noise eliminates the minority count $m$ is exactly $\tfrac12 e^{-x}$ with $x=m\varepsilon/(2(F+1))$; simulations matched this to within \elimMaxDiff{} in \nElimConditions{} settings. Keeping it below $\alpha$ requires $m\ge 2(F+1)\ln(1/(2\alpha))/\varepsilon$, about 97 minority records for $F=20$, $\varepsilon=1$ and $\alpha=0.05$. Single-class synthetic datasets are a downstream symptom whose frequency also depends on the synthetic sample size and the smoothing constant: on chronic kidney disease at $\varepsilon=1$ the minority count was eliminated in \ckdElimOne{} of fits, while single-class samples fell from \ckdCollapseOneX{} to \ckdCollapseTwentyX{} as the synthetic sample grew twentyfold. A closed-form approximation predicted single-class rates across six public clinical datasets ($r=\cfR$, slope \cfSlope). Giving half the budget to the class histogram reduced class-proportion error but increased feature-marginal error on all six datasets and lowered synthetic-data AUROC in \pairedBWorse{} of \pairedBTotal{} comparisons. At these sample sizes, synthetic-only training rarely beat a no-information baseline. The same reasoning suggests a substantial elimination risk for the Gaussian one-way class measurement in MST.
+\end{abstract}
+
+\section{Introduction}
+Synthetic data generated under differential privacy (DP) \cite{dwork2006,dworkroth} is increasingly proposed as a way to share clinical data while protecting patients \cite{hernandez2025,ghasemizade2026}. Many clinical datasets are small: a single-centre study may contain a few hundred records, and subgroup or early-stage analyses only tens. In this regime every noisy measurement a DP synthesizer releases consumes part of a fixed budget, and the noise can be large relative to the counts it protects.
+
+It is already known that DP synthesis can distort or shrink minority classes and subgroups \cite{ganev2022,fairimpact,dpimbalance}. What is less clear is when the minority class is lost altogether, how large a dataset must be to avoid it, and what preventing it costs. We answer these questions exactly for class-conditional histogram synthesis, a simple and widely used family, and test the answers on six clinical datasets.
+
+We make four contributions.
+\begin{itemize}
+\item We show that, under an equal budget split, the probability that noise eliminates the minority class count is exactly $\tfrac12 e^{-x}$, where $x$ is the minority count divided by the noise scale of the class histogram, and turn this into a pre-generation sample-size check.
+\item We separate this mechanism-level event from its downstream symptom, single-class synthetic data, give a closed-form approximation for the latter, and show how it depends on synthetic sample size and smoothing.
+\item We show that when both class counts are small relative to the noise, released class proportions become close to uniform, which links the two directions of distortion reported in prior work to a single quantity.
+\item We measure the cost of preventing elimination by reallocating budget, and extend the analysis to Gaussian mechanisms with a testable prediction for MST.
+\end{itemize}
+
+\section{Background and related work}
+DP synthetic data for tabular records is commonly produced by measuring low-dimensional marginals with calibrated noise and generating records consistent with them; representative methods include PrivBayes \cite{privbayes}, MST \cite{mst}, PrivSyn \cite{privsyn} and AIM \cite{aim}. Practical guidance discusses budget-aware allocation and notes that measurements treated as public save budget for the rest \cite{dpfy}. Benchmarks report utility across methods and datasets \cite{chen2025bench,hernandez2025,ghasemizade2026}, and Chen et al.\ note that comparisons rarely examine individual components \cite{chen2025bench}. Analyses of DP synthetic biomedical data have found inflated Type I error at small budgets \cite{montoya2024}.
+
+Closest to our work, Ganev et al.\ showed that DP generative models change the sizes of minority classes and subgroups in either direction depending on the mechanism, reducing the gap between majority and minority in some cases and widening it in others, and that downstream accuracy falls disproportionately for under-represented groups \cite{ganev2022}. A study of fairness in DP synthetic data found that most synthesizers reduced minority proportions, while MST preserved them on several large datasets \cite{fairimpact}, and recent work examines DP learning under class imbalance more broadly \cite{dpimbalance}. Stratifying synthesis by group has been proposed as a simple mitigation \cite{rosenblatt2023}. Our study differs in scope and form: we treat the loss of the outcome class, derive its probability exactly for a budget-split mechanism, and focus on the very small samples typical of clinical datasets. We also examine missingness indicators, which can carry outcome information in clinical data \cite{vanness,groenwold} and which synthetic-data evaluation frameworks rarely address \cite{omnisynth}.
+
+\section{Mechanism and analysis}
+\subsection{Class-conditional histogram synthesizer}
+Each record has an outcome $y\in\{0,1\}$ and $F$ features, each discretised into a fixed, public set of bins with an explicit missing category. The synthesizer releases one class histogram and $F$ class-by-feature histograms. Under replace-one adjacency on a fixed-size training set, each histogram vector has $L_1$ sensitivity 2, so a vector released with budget $\varepsilon_i$ receives independent Laplace noise of scale $2/\varepsilon_i$ per cell. Noisy counts are clipped at zero, a smoothing constant $s=0.5$ is added to every cell, and the results are normalised. A synthetic dataset of size $n_{syn}$ is sampled by drawing labels and then each feature independently given the label; unless stated otherwise $n_{syn}$ equals the training size $n$.
+
+We compare three allocations of a per-fit budget $\varepsilon$: \textbf{A} (equal split), $\varepsilon/(F+1)$ per vector; \textbf{B} (class-heavy), $\varepsilon/2$ for the class histogram and $\varepsilon/(2F)$ per feature histogram; and \textbf{C} (public class counts), exact class counts and $\varepsilon/F$ per feature histogram. A and B are $\varepsilon$-DP per fit by sequential composition. C is not differentially private with respect to the class marginal; releasing exact class counts is a policy choice. Equal treatment of measurements is common in practice: DataSynthesizer, for example, adds noise of the same scale, growing with the number of attributes, to every conditional distribution in its correlated mode \cite{ping2017}.
+
+\subsection{Exact probability of minority elimination}
+Let $n_0,n_1$ be the class counts, $m=\min(n_0,n_1)$, and let the class histogram receive budget $\varepsilon_c$ (A: $\varepsilon/(F+1)$; B: $\varepsilon/2$). With Laplace noise of scale $b=2/\varepsilon_c$, the noisy minority count is clipped to zero, which we call elimination, with probability
+\begin{equation}
+P(m+L\le 0)=\tfrac12\exp(-x),\qquad x=\frac{m\,\varepsilon_c}{2}.
+\end{equation}
+This is exact: it is the lower tail of the Laplace distribution and does not depend on the synthetic sample size, the smoothing constant, the features or their bins. Under allocation A, $x=m\varepsilon/(2(F+1))$, and requiring $\tfrac12 e^{-x}\le\alpha$ gives
+\begin{equation}
+m\;\ge\;\frac{2(F+1)\,\ln\!\big(1/(2\alpha)\big)}{\varepsilon}\qquad\text{(allocation A)}.
+\end{equation}
+For $\alpha=0.05$ this is $m\ge 4.6(F+1)/\varepsilon$; with $F=20$ features and $\varepsilon=1$, about 97 minority records.
+
+\subsection{From elimination to single-class synthetic data}
+After elimination the smoothed minority probability is about $s/(n_{maj}+2s)$, so a synthetic sample of size $n_{syn}$ contains no minority record with probability about $(1-s/(n_{maj}+2s))^{n_{syn}}$. This gives the closed-form approximation
+\begin{equation}
+\tilde\pi=\tfrac12 e^{-x_{\min}}\Big(1-\frac{s}{n_{maj}+2s}\Big)^{n_{syn}}+\tfrac12 e^{-x_{\max}}\Big(1-\frac{s}{m+2s}\Big)^{n_{syn}},
+\end{equation}
+where $x_{\min}=m\varepsilon_c/2$ and $x_{\max}=n_{maj}\varepsilon_c/2$. It ignores cases in which the minority count survives but is very small, so it slightly underestimates. The exact single-class probability $\pi=\mathbb{E}_{L}[p_1^{\,n_{syn}}+(1-p_1)^{n_{syn}}]$, with $p_1$ the smoothed noisy class proportion, is a one-dimensional expectation that we evaluate by Monte Carlo with 200{,}000 draws. Unlike elimination, single-class data becomes rarer as $n_{syn}$ grows; generating more records is free under DP, but cannot restore a class whose count was eliminated. Because subsets are stratified, every data split has the same class counts, so neither quantity depends on which records are drawn or on how features are binned.
+
+\subsection{When both counts are noise-dominated}
+If only $x_{\min}$ is small, the minority is eliminated while the majority is retained, and the released minority share is close to zero. If both $x_{\min}$ and $x_{\max}$ are small, both counts are frequently clipped and the released class proportion is close to uniform, which raises small minorities and lowers larger ones. Ganev et al.\ observed both directions of distortion in DP synthetic data \cite{ganev2022}. For count-based mechanisms, the two values of $x$ offer a simple account consistent with those observations, although the mechanisms they studied differ from ours.
+
+\subsection{Extension to Gaussian mechanisms}
+Mechanisms such as MST and AIM measure marginals with Gaussian noise under zero-concentrated DP (zCDP) \cite{bun2016}. If a budget $\rho$ is split equally across $F+1$ histogram vectors with $L_2$ sensitivity $\sqrt2$, the class counts receive Gaussian noise with standard deviation $\sigma=\sqrt{(F+1)/\rho}$, which grows with $\sqrt{F+1}$ rather than $F+1$, and the elimination probability is $\Phi(-m/\sigma)$. In MST, one-way marginals, including the class marginal, are measured in a first round that uses one third of $\rho$ \cite{mst}. Depending on whether that third is divided among the $F+1$ one-way marginals, the class count has standard deviation between $\sqrt{3/(2\rho)}$ and $\sqrt{3(F+1)/(2\rho)}$ under add/remove adjacency. Converting $(\varepsilon,\delta)=(1,10^{-9})$ to $\rho$ (approximately), for chronic kidney disease at the 10\% fraction ($m=9$) the elimination probability lies between \mstElimCkdOneLow{} and \mstElimCkdOne{}, compared with \lapElimCkdOne{} under our equal Laplace split; across the six datasets at their smallest fractions it ranged from \mstElimLowMin{}--\mstElimLowMax{} (undivided) to \mstElimMin{}--\mstElimMax{} (divided) at $\varepsilon=1$. MST then estimates a graphical model from one- and two-way measurements, which may partly restore the minority class, so these values describe the noisy measurement rather than MST's final output. Testing this prediction is left to future work.
+
+\section{Experimental design}
+\paragraph{Datasets.} We use six public datasets from the UCI Machine Learning Repository, all released under CC BY 4.0: chronic kidney disease \cite{ckd}, heart disease (Cleveland) \cite{heartdisease}, heart failure clinical records \cite{heartfailure,chicco2020}, the Indian liver patient dataset \cite{ilpd}, hepatitis \cite{hepatitis} and cervical cancer risk factors (target: biopsy) \cite{cervical} (Table~\ref{tab:datasets}). We exclude the follow-up time variable from heart failure, because it is strongly tied to the outcome, and the three alternative diagnostic targets from cervical cancer. Exact duplicate rows were removed (\dupIlpd{} in the liver dataset, \dupCervical{} in cervical cancer).
+
+\paragraph{Domains.} DP requires the attribute domain to be fixed without using the private data. Numeric bins were set from clinical reference ranges and broad physiological limits, and categorical domains from the dataset documentation, without fitting to the data; missing values form an explicit category. Because these are public benchmarks familiar to the authors, we cannot exclude that this familiarity influenced the choices, a risk discussed by Ganev et al.\ \cite{ganevdomain}. Elimination and single-class rates do not depend on the bins.
+
+\begin{table}[t]
+\centering\small
+\caption{Datasets. $F$: number of features; $m$ at 10\%: minority-class count in the smallest training subset.}
+\label{tab:datasets}
+\resizebox{\linewidth}{!}{\input{tables/table_datasets.tex}}
+\end{table}
+
+\paragraph{Splits and scarcity.} Chronic kidney disease uses the fixed 240/80/80 split of an earlier study; the other datasets use a stratified 60/20/20 split. Nested stratified training subsets of 100\%, 50\%, 25\% and 10\% were drawn with five data seeds; a fraction was skipped if either class had fewer than three records (hepatitis at 10\%). Budgets were $\varepsilon\in\{0.5,1,2,4,8\}$, with ten noise draws per dataset, seed, fraction, budget and allocation.
+
+\paragraph{Sampling seed.} In the main experiment the seed used to sample synthetic labels depended on the data seed and fraction but not on the budget or noise draw, a design inherited from the earlier study, so outcomes within a data split are correlated. We therefore also repeated the synthesis step alone with an independent sampling seed for every draw (50 draws per condition), and used 20{,}000 independent draws for the elimination, synthetic-size and smoothing analyses.
+
+\paragraph{Models and metrics.} Logistic regression ($C=1$, balanced class weights) is the primary classifier and random forest (100 trees, minimum leaf size 2, balanced class weights) is secondary; a prior-only classifier is used when synthetic data contain one class. We evaluate synthesis-only training and augmentation (real plus an equal number of synthetic records) on the same held-out test set. AUROC is the primary utility metric. Brier score is compared with a dataset-specific no-information reference (predicting the training prevalence; Appendix Table~\ref{tab:noinfo}). As a sensitivity analysis we refitted logistic regression without class weights on the identical synthetic samples. Fidelity is measured by the absolute error of the synthetic class proportion and the mean total-variation distance between synthetic and real feature marginals.
+
+\paragraph{Statistics.} AUROC intervals come from a two-level bootstrap that resamples both data seeds and test cases (2{,}000 resamples). For allocation comparisons we average over noise draws within each data seed and bootstrap over the five seeds (10{,}000 resamples). Intervals are pointwise and unadjusted for multiple comparisons.
+
+\paragraph{Software.} The five additional datasets were run with Python 3.12, NumPy 2.5.4 and scikit-learn 1.9.1. Chronic kidney disease results for collapse counts and allocation comparisons come from the earlier study's environment (scikit-learn 1.6.1, diffprivlib noise); its utility results in Table~\ref{tab:auroc} and a robustness rerun (Section~\ref{sec:robust}) use the common pipeline. On the kidney-disease real-data baselines, our implementation reproduced logistic-regression Brier scores exactly and random-forest Brier scores within \rfMaxDiff.
+
+\section{Results}
+\subsection{Elimination follows the exact formula}
+Across the \nElimConditions{} settings of allocation A at each dataset's smallest fraction, the simulated elimination rate differed from $\tfrac12e^{-x}$ by at most \elimMaxDiff{} (Figure~\ref{fig:elim}). On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, the minority count was eliminated in \ckdElimOne{} of fits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/elimination_vs_synthetic_size.png}
+\caption{Elimination and single-class probabilities under allocation A at each dataset's smallest fraction (20{,}000 independent draws per setting). Black: simulated elimination and the exact curve $\tfrac12e^{-x}$. Coloured: probability of a single-class synthetic sample when the synthetic sample is one, five or twenty times the training size.}
+\label{fig:elim}
+\end{figure}
+
+\subsection{Single-class synthetic data}
+Under allocation A, single-class synthetic datasets occurred on every dataset (Table~\ref{tab:collapse}); allocation B reduced them on every dataset and allocation C almost eliminated them. The closed-form approximation predicted the independent-draw rates with $r=\cfR$, slope \cfSlope{} and mean absolute error \cfMae{} over the \cfN{} non-trivial conditions. The exact Monte Carlo expression reached $r=\rNonTrivial$ (slope \slopeNonTrivial) over the \nNonTrivial{} conditions with a predicted rate of at least 1\%, and $r=\rIndependent$ over all \nConditions. In the main experiment agreement was lower ($r=\rMain$; Figure~\ref{fig:theory}) because outcomes within a split share a sampling seed; for example, all fifty cervical-cancer fits from one split under allocation C collapsed together.
+
+\begin{table}[t]
+\centering\small
+\caption{Single-class synthetic datasets: observed count / number of fits, with the Monte Carlo expectation in parentheses. Left: main experiment (shared sampling seed within a split). Right: synthesis-only replication with independent sampling seeds.}
+\label{tab:collapse}
+\resizebox{\linewidth}{!}{\input{tables/table_collapse.tex}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/collapse_theory_vs_observed.png}
+\caption{Predicted (Monte Carlo) versus observed single-class rate per condition. Left: main experiment, where fits within a data split share a sampling seed. Right: synthesis-only replication with independent sampling seeds. The dashed line is equality.}
+\label{fig:theory}
+\end{figure}
+
+Plotted against $x$, single-class rates under allocation A from all six datasets follow one decreasing curve below $\tfrac12 e^{-x}$ (Figure~\ref{fig:x}); in the \nAboveFive{} conditions of the main experiment with $x>5$ the highest observed rate was \maxRateAboveFive.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/collapse_vs_count_to_noise.png}
+\caption{Single-class rate under allocation A against $x$ (independent sampling seeds). Grey markers: individual conditions by dataset. Blue: binned observed rate with 95\% Wilson intervals. Orange: binned Monte Carlo prediction. Dashed: elimination probability.}
+\label{fig:x}
+\end{figure}
+
+\subsection{Sensitivity to synthetic sample size and smoothing}
+On chronic kidney disease at the 10\% fraction and $\varepsilon=1$, single-class samples occurred in \ckdCollapseOneX, \ckdCollapseFiveX{} and \ckdCollapseTwentyX{} of fits when the synthetic sample was one, five and twenty times the training size, while elimination stayed at \ckdElimOne{} (Figure~\ref{fig:elim}). With smoothing constants 0.1, 0.5 and 1 the single-class rate was \ckdSmoothLow, \ckdSmoothMid{} and \ckdSmoothHigh. Single-class frequencies are therefore properties of the full pipeline, whereas elimination is a property of the mechanism.
+
+\subsection{Released class proportions}
+When the minority count was eliminated, the synthetic minority share averaged \ckdShareElim{} on chronic kidney disease (true share \ckdTrueShare) and \cervShareElim{} on cervical cancer (true share \cervTrueShare). At these budgets both class counts are dominated by noise, so the released proportion drifts toward one half, lowering the larger minority and raising the smaller one, as described in Section~3.4.
+
+\subsection{Preventing elimination costs feature fidelity}
+Synthetic class-proportion error ranged from \classErrAMin{} to \classErrAMax{} under A, \classErrBMin{} to \classErrBMax{} under B and \classErrCMin{} to \classErrCMax{} under C (Table~\ref{tab:fidelity}). Feature-marginal distance was higher under B than under A on \featTvBAboveA{} of \nFidelityDatasets{} datasets, and lower under C on \featTvCBelowA.
+
+\begin{table}[t]
+\centering\small
+\caption{Fidelity of synthetic data: mean absolute class-proportion error and mean total-variation distance between synthetic and real feature marginals, averaged over the 10\% and 25\% fractions and $\varepsilon\in\{1,4\}$ (independent draws).}
+\label{tab:fidelity}
+\resizebox{\linewidth}{!}{\input{tables/table_fidelity.tex}}
+\end{table}
+
+\subsection{Utility of synthetic-only training}
+Real-data models discriminated well on chronic kidney disease, heart disease and hepatitis and weakly on heart failure and the liver dataset; on cervical cancer even real-data models were close to chance (Table~\ref{tab:auroc}). Synthetic-only training retained some signal at $\varepsilon=4$ on the easier datasets, but on heart failure, the liver dataset and cervical cancer its AUROC stayed close to 0.5. Without class weights, real-data models beat the no-information Brier reference in \realUnwBeats{} of \realUnwCells{} dataset--fraction settings and synthetic-only models in \synUnwBeats{} of \synUnwCells{} settings. Random-forest results are in Appendix Table~\ref{tab:aurocrf}.
+
+\begin{table}[t]
+\centering\small
+\caption{Logistic-regression AUROC on the test set (synthesis-only training for A/B/C): mean over data seeds and noise draws, with 95\% intervals from a two-level bootstrap over data seeds and test cases. All datasets, including chronic kidney disease, use the common pipeline.}
+\label{tab:auroc}
+\resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci2_LR.tex}}
+\end{table}
+
+\subsection{Allocation and downstream utility}
+On the five additional datasets (logistic regression, synthesis-only, $\varepsilon\in\{1,4\}$, all eligible fractions), allocation B had lower AUROC than A in \pairedBWorse{} of \pairedBTotal{} comparisons and higher in \pairedBBetter; allocation C had higher AUROC than A in \pairedCBetter{} and lower in \pairedCWorse. On chronic kidney disease, B had higher Brier than A in \ckdBWorse{} of \ckdPairedTotal{} fallback-excluded comparisons and C lower Brier in \ckdCBetter{} of \ckdPairedTotal. With augmentation, allocation differences were small and mostly inconclusive.
+
+\subsection{Missingness}
+On chronic kidney disease, a model using only missingness indicators reached AUROC \maskAucCkd, because missing laboratory values were concentrated in patients with the disease (Appendix Table~\ref{tab:missckd}). On the other datasets with missing values, missingness-only AUROC was \maskAucHeartDisease{} (heart disease), \maskAucIlpd{} (liver), \maskAucHepatitis{} (hepatitis) and \maskAucCervical{} (cervical cancer). The shortcut is a property of that dataset rather than of clinical tabular data in general.
+
+\subsection{Robustness of the kidney-disease results}
+\label{sec:robust}
+Rerunning chronic kidney disease through the same code as the other datasets on its locked split gave \ckdUniA, \ckdUniB{} and \ckdUniC{} single-class fits under A, B and C, against \ckdOrigA, \ckdOrigB{} and \ckdOrigC{} in the original run. Mean synthesis-only AUROC differed by at most 0.05 in \ckdAucNWithin{} of \ckdAucNCells{} compared settings. The largest difference, \ckdAucMaxDiff, occurred under \ckdAucMaxCell, where many fits collapse (paired $t=\ckdAucMaxDiffT$ over five data seeds; Bonferroni-adjusted $p=\ckdAucMaxDiffPadj$ across the \ckdAucNCells{} settings). The conclusions are unchanged.
+
+\section{Discussion}
+The analysis gives a check that can be run before any data are generated: compute $x=m\varepsilon_c/2$ for the class measurement. If $x$ is below about one, the minority count will often be eliminated. Increasing the class budget, the sample size or $\varepsilon$ reduces the risk, but under a fixed total budget each choice costs something elsewhere, as the fidelity results show. Stratifying synthesis by class \cite{rosenblatt2023} avoids eliminating the class but spends budget on separate models. For Gaussian mechanisms the same reasoning applies with $\Phi(-m/\sigma)$, and our calculation suggests that the one-way class measurement in MST is also at risk at clinical sample sizes, although its model-fitting step may compensate.
+
+A practitioner who receives a single-class dataset may be tempted to run the mechanism again. Each new run spends additional budget, and repeating until the output looks acceptable makes the released result depend on the private data in a way the per-fit guarantee does not cover. Drawing a larger synthetic sample from the same noisy model is free, but, as Figure~\ref{fig:elim} shows, it only hides the symptom: the eliminated class count is not recovered.
+
+We recommend that studies of DP synthetic clinical data (i) report minority elimination, not only single-class outputs, and never silently substitute a fallback model, (ii) report AUROC alongside Brier and compare Brier with a dataset-specific no-information reference, (iii) check how well missingness alone predicts the outcome, (iv) use independent sampling seeds across noise draws, and (v) treat the release of exact class counts as a privacy decision to be justified.
+
+\section{Limitations}
+We study one synthesizer family, class-conditional independent histograms; MST and AIM were not run, and our prediction for MST concerns its one-way measurement only and uses an approximate budget conversion. A preliminary PrivBayes run on chronic kidney disease produced near-uninformative synthetic data that we did not diagnose further. We did not compare against training a DP classifier directly on the real data. The datasets are small, older public benchmarks without external validation, and the hepatitis and cervical-cancer test sets contain few positive cases, so their AUROC estimates are imprecise. Logistic regression and random forest were the only classifiers. Kidney-disease collapse counts and allocation comparisons come from an earlier environment, although a rerun in the common pipeline gave similar results. Noise was generated with standard floating-point samplers, which suffice for research but are not hardened against floating-point attacks. Privacy guarantees apply to each generator fit only \cite{nist}; the benchmark as a whole, including models trained on real records, is not a private release.
+
+\section{Conclusion}
+Under an equal privacy-budget split, the probability that class-conditional histogram synthesis eliminates the minority class count is exactly $\tfrac12 e^{-x}$, and at clinical sample sizes $x$ is often small. Single-class synthetic datasets are a visible but design-dependent symptom of this elimination. Preventing elimination by reallocating budget lowers feature fidelity, and synthetic-only training at these sizes rarely retains useful signal. The quantity $x$ costs nothing to compute and should be checked before generating data.
+
+\section*{Data and code availability}
+All datasets are available from the UCI Machine Learning Repository under CC BY 4.0. Code, fixed bins, split definitions and result files: \url{https://github.com/AmalakantiSivaRamaSuryaNandh/dp-minority-elimination}.
+
+\section*{Declarations}
+\textbf{Funding.} This research received no external funding.\\
+\textbf{Competing interests.} The author declares no competing interests.\\
+\textbf{Ethics.} This study uses only publicly available, de-identified datasets; no new data were collected and no ethics approval was sought.\\
+\textbf{Author contributions.} The sole author conceived the study, ran all experiments, analysed the results and prepared the manuscript with the AI assistance described below.\\
+\textbf{Use of AI tools.} AI assistants (Claude, ChatGPT, OpenAI Codex and Meta AI) were used for code generation, suggestions for analyses, derivation and checking of mathematical results, literature search, and drafting and editing of text. The author ran all experiments on his own computer, verified every result against the saved outputs, made the final decisions on study design and content, and takes full responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{dwork2006} C. Dwork, F. McSherry, K. Nissim and A. Smith. Calibrating noise to sensitivity in private data analysis. Theory of Cryptography Conference, 2006.
+\bibitem{dworkroth} C. Dwork and A. Roth. The algorithmic foundations of differential privacy. Foundations and Trends in Theoretical Computer Science, 9(3--4):211--407, 2014.
+\bibitem{bun2016} M. Bun and T. Steinke. Concentrated differential privacy: simplifications, extensions, and lower bounds. Theory of Cryptography Conference, 2016.
+\bibitem{privbayes} J. Zhang, G. Cormode, C. M. Procopiuc, D. Srivastava and X. Xiao. PrivBayes: private data release via Bayesian networks. ACM Transactions on Database Systems, 42(4):25:1--25:41, 2017. \url{https://doi.org/10.1145/3134428}
+\bibitem{mst} R. McKenna, G. Miklau and D. Sheldon. Winning the NIST contest: a scalable and general approach to differentially private synthetic data. Journal of Privacy and Confidentiality, 11(3), 2021.
+\bibitem{privsyn} Z. Zhang, T. Wang, N. Li, J. Honorio, M. Backes, S. He, J. Chen and Y. Zhang. PrivSyn: differentially private data synthesis. USENIX Security Symposium, 2021.
+\bibitem{aim} R. McKenna, B. Mullins, D. Sheldon and G. Miklau. AIM: an adaptive and iterative mechanism for differentially private synthetic data. Proceedings of the VLDB Endowment, 15(11):2599--2612, 2022. \url{https://doi.org/10.14778/3551793.3551817}
+\bibitem{ping2017} H. Ping, J. Stoyanovich and B. Howe. DataSynthesizer: privacy-preserving synthetic datasets. International Conference on Scientific and Statistical Database Management (SSDBM), 2017.
+\bibitem{dpfy} N. Ponomareva et al. How to DP-fy your data: a practical guide to generating synthetic data with differential privacy. Journal of Artificial Intelligence Research, 86, Article 17, 2026. \url{https://doi.org/10.1613/jair.1.21111}
+\bibitem{chen2025bench} K. Chen, X. Li, C. Gong, R. McKenna and T. Wang. Benchmarking differentially private tabular data synthesis. Proceedings of the ACM on Management of Data, 3(6), 2025.
+\bibitem{hernandez2025} M. Hernandez, P. A. Osorio-Marulanda, M. Catalina, L. Loinaz, G. Epelde and N. Aginako. Comprehensive evaluation framework for synthetic tabular data in health: fidelity, utility and privacy analysis of generative models with and without privacy guarantees. Frontiers in Digital Health, 2025. \url{https://doi.org/10.3389/fdgth.2025.1576290}
+\bibitem{ghasemizade2026} M. Ghasemizade, J. Lovato, C. M. Danforth, P. S. Dodds, L. S. P. Bloomfield, M. Price, Team LEMURS and J. P. Near. AIM high, stay private: differentially private synthetic data enables public release of behavioral health information with high utility. JAMIA Open, 9(2):ooag066, 2026. \url{https://doi.org/10.1093/jamiaopen/ooag066}
+\bibitem{montoya2024} I. Montoya Perez, P. Movahedi, V. Nieminen, A. Airola and T. Pahikkala. Does differentially private synthetic data lead to synthetic discoveries? Methods of Information in Medicine, 63(01/02):35--51, 2024. \url{https://doi.org/10.1055/a-2385-1355}
+\bibitem{ganev2022} G. Ganev, B. Oprisanu and E. De Cristofaro. Robin Hood and Matthew effects: differential privacy has disparate impact on synthetic data. Proceedings of the 39th International Conference on Machine Learning, PMLR 162:6944--6959, 2022.
+\bibitem{ganevdomain} G. Ganev, M. S. M. S. Annamalai, S. Mahiou and E. De Cristofaro. Understanding the impact of data domain extraction on synthetic data privacy. arXiv:2504.08254, 2025.
+\bibitem{fairimpact} B. Bullwinkel, K. Grabarz, L. Ke, S. Gong, C. Tanner and J. Allen. Evaluating the fairness impact of differentially private synthetic data. arXiv:2205.04321, 2022.
+\bibitem{dpimbalance} L. Rosenblatt, Y. Lut, E. Turok, M. Avella Medina and R. Cummings. Differential privacy under class imbalance: methods and empirical insights. Proceedings of the 42nd International Conference on Machine Learning, PMLR 267:52065--52109, 2025.
+\bibitem{rosenblatt2023} L. Rosenblatt, J. Stoyanovich and C. Musco. A simple and practical method for reducing the disparate impact of differential privacy. Proceedings of the AAAI Conference on Artificial Intelligence, 38(19):21554--21562, 2024. \url{https://doi.org/10.1609/aaai.v38i19.30153}
+\bibitem{nist} J. Near, D. Darais, N. Lefkovitz and G. Howarth. Guidelines for evaluating differential privacy guarantees. NIST SP 800-226, 2025. \url{https://doi.org/10.6028/NIST.SP.800-226}
+\bibitem{vanness} M. Van Ness, T. M. Bosschieter, R. Halpin-Gregorio and M. Udell. The missing indicator method: from low to high dimensions. Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 5004--5015, 2023.
+\bibitem{groenwold} R. H. H. Groenwold. Informative missingness in electronic health record systems: the curse of knowing. Diagnostic and Prognostic Research, 4:8, 2020. \url{https://doi.org/10.1186/s41512-020-00077-0}
+\bibitem{omnisynth} A. Zhu, O. Doremus, A. Guerra-Adames, M. Avalos-Fernandez, E. Lagarde, C. Gil-Jardin\'e and V. Jouhet. OmniSynth: a meta-evaluation framework for benchmarking the quality of missingness-inclusive synthetic health data. BIBM 2026 ARRL-Health Workshop; arXiv:2611.11888, 2026.
+\bibitem{ckd} L. Rubini, P. Soundarapandian and P. Eswaran. Chronic Kidney Disease [Dataset]. UCI Machine Learning Repository, 2015. \url{https://doi.org/10.24432/C5G020}
+\bibitem{heartdisease} A. Janosi, W. Steinbrunn, M. Pfisterer and R. Detrano. Heart Disease [Dataset]. UCI Machine Learning Repository, 1989. \url{https://doi.org/10.24432/C52P4X}
+\bibitem{heartfailure} Heart Failure Clinical Records [Dataset]. UCI Machine Learning Repository, 2020. \url{https://doi.org/10.24432/C5Z89R}
+\bibitem{chicco2020} D. Chicco and G. Jurman. Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. BMC Medical Informatics and Decision Making, 20:16, 2020. \url{https://doi.org/10.1186/s12911-020-1023-5}
+\bibitem{ilpd} B. Ramana and N. Venkateswarlu. ILPD (Indian Liver Patient Dataset) [Dataset]. UCI Machine Learning Repository, 2022. \url{https://doi.org/10.24432/C5D02C}
+\bibitem{hepatitis} Hepatitis [Dataset]. UCI Machine Learning Repository, 1983. \url{https://doi.org/10.24432/C5Q59J}
+\bibitem{cervical} K. Fernandes, J. Cardoso and J. Fernandes. Cervical Cancer (Risk Factors) [Dataset]. UCI Machine Learning Repository, 2017. \url{https://doi.org/10.24432/C5Z310}
+\end{thebibliography}
+
+\appendix
+\section{Additional results}
+\begin{table}[h]
+\centering\small
+\caption{Random-forest AUROC on the test set, mean over data seeds with 95\% bootstrap interval over data seeds (chronic kidney disease from the original run).}
+\label{tab:aurocrf}
+\resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci_RF.tex}}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{No-information Brier reference per dataset: Brier score on the test set when every case is assigned the training prevalence.}
+\label{tab:noinfo}
+\begin{tabular}{lr}
+\toprule
+Dataset & No-information Brier \\
+\midrule
+Chronic kidney disease & \noInfoBrierCkd \\
+Heart disease (Cleveland) & \noInfoBrierHeartDisease \\
+Heart failure & \noInfoBrierHeartFailure \\
+Indian liver patient & \noInfoBrierIlpd \\
+Hepatitis & \noInfoBrierHepatitis \\
+Cervical cancer (biopsy) & \noInfoBrierCervical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{tables/missing_by_class_ckd.tex}
+
+\end{document}

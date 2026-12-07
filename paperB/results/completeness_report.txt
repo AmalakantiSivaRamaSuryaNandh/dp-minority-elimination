@@ -1,0 +1,61 @@
+=== 1. FIGURES ===
+  OK figures/elimination_vs_synthetic_size.png   1654x1084 px
+  OK figures/collapse_theory_vs_observed.png   2134x1024 px
+  OK figures/collapse_vs_count_to_noise.png   1654x1114 px
+  -- not used in paper: figures/fidelity_tradeoff.png
+
+=== 2. TABLES ===
+  OK tables/table_datasets.tex
+  OK tables/table_collapse.tex
+  OK tables/table_fidelity.tex
+  OK tables/table_utility_auroc_ci2_LR.tex
+  OK tables/table_utility_auroc_ci_RF.tex
+  OK tables/missing_by_class_ckd.tex
+  -- not used in paper: tables/table_utility_auroc.tex
+  -- not used in paper: tables/table_utility_auroc_ci_LR.tex
+
+=== 3. CROSS-REFERENCES ===
+  OK undefined references: none
+  -- labels never referenced: none
+
+=== 4. CITATIONS ===
+  OK cited but not in bibliography: none
+  OK in bibliography but never cited: none
+
+=== 5. NUMBER MACROS ===
+  macros defined: 154   used in paper: 79
+  OK macros containing [CHECK]: none
+  -- defined but not used (75): cfRAll, collapseCervicalA, collapseCervicalB, collapseCervicalC, collapseCkdA, collapseCkdB, collapseCkdC, collapseHeartDiseaseA, collapseHeartDiseaseB, collapseHeartDiseaseC, collapseHeartFailureA, collapseHeartFailureB, collapseHeartFailureC, collapseHepatitisA, collapseHepatitisB, collapseHepatitisC, collapseIlpdA, collapseIlpdB, collapseIlpdC, collapsePctCervicalA, collapsePctCervicalB, collapsePctCervicalC, collapsePctCkdA, collapsePctCkdB, collapsePctCkdC, collapsePctHeartDiseaseA, collapsePctHeartDiseaseB, collapsePctHeartDiseaseC, collapsePctHeartFailureA, collapsePctHeartFailureB, collapsePctHeartFailureC, collapsePctHepatitisA, collapsePctHepatitisB, collapsePctHepatitisC, collapsePctIlpdA, collapsePctIlpdB, collapsePctIlpdC, featuresCervical, featuresCkd, featuresHeartDisease, featuresHeartFailure, featuresHepatitis, featuresIlpd, fitsCervicalA, fitsCervicalB, fitsCervicalC, fitsCkdA, fitsCkdB, fitsCkdC, fitsHeartDiseaseA, fitsHeartDiseaseB, fitsHeartDiseaseC, fitsHeartFailureA, fitsHeartFailureB, fitsHeartFailureC, fitsHepatitisA, fitsHepatitisB, fitsHepatitisC, fitsIlpdA, fitsIlpdB, fitsIlpdC, gaussElimCkdFour, gaussElimCkdOne, lapElimCkdFour, maeNonTrivial, mstElimCkdFour, mstSigmaCkdFour, mstSigmaCkdOne, pairedCTotal, recordsCervical, recordsCkd, recordsHeartDisease, recordsHeartFailure, recordsHepatitis, recordsIlpd
+
+=== 6. EXPERIMENTS -> EVIDENCE IN PAPER ===
+  OK  Main six-dataset run                   file: yes   in paper: table_collapse, pairedBWorse
+  OK  Monte Carlo collapse prediction        file: yes   in paper: rMain
+  OK  Independent-draw replication           file: yes   in paper: rIndependent
+  OK  Agreement on non-trivial conditions    file: yes   in paper: rNonTrivial
+  OK  Closed-form approximation              file: yes   in paper: cfR
+  OK  Exact elimination + synthetic size     file: yes   in paper: elimMaxDiff, elimination_vs_synthetic_size
+  OK  Smoothing sensitivity                  file: yes   in paper: ckdSmoothMid
+  OK  Gaussian / MST extension               file: yes   in paper: mstElimCkdOne, mstElimCkdOneLow
+  OK  Fidelity (class error, feature TV)     file: yes   in paper: table_fidelity
+  OK  Unweighted LR sensitivity              file: yes   in paper: realUnwBeats
+  OK  Two-level bootstrap AUROC              file: yes   in paper: table_utility_auroc_ci2_LR
+  OK  Random-forest AUROC                    file: yes   in paper: table_utility_auroc_ci_RF
+  OK  Paired allocation comparisons          file: yes   in paper: pairedBWorse, pairedCBetter
+  OK  Missingness-only models                file: yes   in paper: maskAucCkd, maskAucHepatitis
+  OK  No-information Brier references        file: yes   in paper: noInfoBrier
+  OK  CKD common-pipeline rerun              file: yes   in paper: ckdUniA, ckdAucMaxDiff
+  OK  Binned collapse-vs-x figure            file: yes   in paper: collapse_vs_count_to_noise
+  OK  Theory-vs-observed figure              file: yes   in paper: collapse_theory_vs_observed
+  --   Fidelity trade-off figure              file: yes   in paper: NOT USED
+
+=== 7. PLACEHOLDERS AND CHECKS LEFT ===
+  line 14: \author{Siva Rama Surya Nandh Amalakanti\\ \small [FILL: AUTHOR affiliation]\\ \small \texttt{asrsn.cse@gmail.
+  line 181: All datasets are available from the UCI Machine Learning Repository under CC BY 4.0. Code, fixed bins, split d
+  line 184: \textbf{Funding.} [FILL: AUTHOR]\\
+  line 185: \textbf{Competing interests.} [FILL: AUTHOR]\\
+  line 186: \textbf{Ethics.} This study uses publicly available, de-identified datasets; no new data were collected. [FILL
+  line 187: \textbf{Author contributions.} [FILL: AUTHOR]\\
+  line 188: \textbf{Use of AI tools.} [FILL: AUTHOR]
+
+=== 8. OVERLEAF FOLDER IN SYNC WITH SOURCE ===
+  OK files differing from source: none

@@ -1,0 +1,101 @@
+{
+  "command": [
+    "code\\run_paperB.py",
+    "--run"
+  ],
+  "runtime_seconds": 1930.5,
+  "workers": 6,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1",
+  "classifier_impl": "local protocol.json re-implementation (run_study import failed: ModuleNotFoundError: No module named 'diffprivlib')",
+  "noise_impl": "numpy RandomState.laplace, scale 2/budget (diffprivlib not installed)",
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "split_seed": 20261025,
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "fractions": [
+    1.0,
+    0.5,
+    0.25,
+    0.1
+  ],
+  "epsilons": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "noise_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "min_class_count": 3,
+  "dataset_stats": {
+    "heart_disease": {
+      "raw_rows": 303,
+      "exact_duplicate_rows_removed": 0,
+      "out_of_range_values": 0,
+      "unknown_category_values": 0,
+      "missing_cells": 6,
+      "retained_rows": 303
+    },
+    "heart_failure": {
+      "raw_rows": 299,
+      "exact_duplicate_rows_removed": 0,
+      "out_of_range_values": 0,
+      "unknown_category_values": 0,
+      "missing_cells": 0,
+      "retained_rows": 299
+    },
+    "ilpd": {
+      "raw_rows": 583,
+      "exact_duplicate_rows_removed": 13,
+      "out_of_range_values": 0,
+      "unknown_category_values": 0,
+      "missing_cells": 4,
+      "retained_rows": 570
+    },
+    "hepatitis": {
+      "raw_rows": 155,
+      "exact_duplicate_rows_removed": 0,
+      "out_of_range_values": 0,
+      "unknown_category_values": 0,
+      "missing_cells": 167,
+      "retained_rows": 155
+    },
+    "cervical_cancer": {
+      "raw_rows": 858,
+      "exact_duplicate_rows_removed": 23,
+      "out_of_range_values": 0,
+      "unknown_category_values": 0,
+      "missing_cells": 3485,
+      "retained_rows": 835
+    }
+  },
+  "raw_sha256": {
+    "heart_disease": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "heart_failure": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+    "ilpd": "84feac16488de5cf89bd22bd802c77f25841fe93e9ddd32355683e94d46c3425",
+    "hepatitis": "9971f9d18abb4fc9dd6749eefb0f864b36fa7bdd59f54188c0b148a5c28214bc",
+    "cervical_cancer": "8df193ad5c9ff4288fb4c401eef70dcd2cbda404ce7f82ac74c68cfc960ab063"
+  },
+  "outputs": {
+    "D:\\Research_v2\\paperB\\results\\run_level.csv": "ace14f6b027ac1eb4659e49b814fe7321f94bef1ca3a1e1752381f1ebb52aed5",
+    "D:\\Research_v2\\paperB\\results\\masks_only.csv": "c0df6b6c9d75664e055fd4de0b9eec1f4d529db554c0b9ab0886cd71588dd3d8"
+  }
+}

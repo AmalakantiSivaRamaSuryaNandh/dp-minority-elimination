@@ -1,0 +1,7 @@
+dataset,test_rows,test_pos,train_prev,brier_const_half,brier_train_prevalence
+ckd,80,50,0.625,0.25,0.2344
+heart_disease,61,28,0.4586,0.25,0.2483
+heart_failure,60,19,0.324,0.25,0.2164
+ilpd,114,81,0.7135,0.25,0.2057
+hepatitis,31,6,0.2151,0.25,0.1565
+cervical_cancer,167,11,0.0639,0.25,0.0615

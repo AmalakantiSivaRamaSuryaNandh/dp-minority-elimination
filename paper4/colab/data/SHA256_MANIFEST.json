@@ -1,0 +1,18 @@
+{
+  "input_project_commit": "3d8d104cb947bbbb32ac606ba8550ead9dc3325f",
+  "dataset_source": "https://doi.org/10.24432/C5G020",
+  "dataset_license": "CC BY 4.0",
+  "archive_inputs": {
+    "bins.json": "9a69d4d10591f1dac66a8c64b50bee7efb918f0459d1a71ad54b37c5bd38a7a2",
+    "ckd.csv": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694",
+    "locked_splits.csv": "e789d8426265c1949ced5a5750a5205548564f3283c7815bd334fec2714959ad",
+    "protocol.json": "e8e02af5cc8244c04d5c667d1371489820515162216759f39a6261a458335b5d",
+    "training_subset_membership.csv": "1d7fdfe88909b3b7c3d23c18ad685d1d8a923882f192b3ec77315e5bb420e0bc"
+  },
+  "encoder_sha256": "6dcf73c455e3c416cac8e212b58a9d029687e07a4cad445f553f45d8cc0c985b",
+  "classifier_sha256": "36b8a78c30854e13e6b9928ff283911c0492087d454e6f2cd576c942ff3c9954",
+  "private_pgm_source_sha256": {
+    "aim.py": "bc3b0f376cb9532e826cbf53d2e800daba15e5d13fa38cc9d3bd0f9ae3b915d2",
+    "mst.py": "9dbc75a14d7dbdab5d9a8a74fd31eb0cec28e0035115637b7e3e23f7add1e5c3"
+  }
+}

@@ -3,7 +3,9 @@
 [![DOI](https://zenodo.org/badge/github/1487157563.svg)](https://doi.org/10.5281/zenodo.24940908)
 
 Code, results and manuscript source for:
+
 **Minority-Class Elimination in Budget-Split Differentially Private Histogram Synthesis for Small Clinical Datasets**
+
 Siva Rama Surya Nandh Amalakanti (Independent Researcher, Kakinada, India; ORCID [0009-0008-7691-231X](https://orcid.org/0009-0008-7691-231X))
 
 Archived version used in the paper: https://doi.org/10.5281/zenodo.24940909

@@ -4,6 +4,8 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,booktabs,graphicx,url}
 \usepackage{rotating}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{lineno}
 \usepackage[hidelinks]{hyperref}
 \input{tables/values.tex}
 \input{tables/values_extra.tex}
@@ -13,14 +15,17 @@
 
 \title{Minority-Class Elimination in Budget-Split\\Differentially Private Histogram Synthesis\\for Small Clinical Datasets}
 \author{Siva Rama Surya Nandh Amalakanti\\ \small Independent Researcher, Kakinada, India\\ \small ORCID: \url{https://orcid.org/0009-0008-7691-231X}\\ \small \texttt{research@asrsn.me}}
-\date{}
+\date{December 2026}
 
 \begin{document}
 \maketitle
+%\linenumbers % remove the % at the start of this line to show line numbers for journal review
 
 \begin{abstract}
 Differentially private (DP) synthetic data is often proposed for sharing small clinical datasets, and prior work has shown that DP synthesis can distort minority classes. We give an exact account of when the minority class is lost in class-conditional histogram synthesis, where a per-fit budget $\varepsilon$ is divided between a class histogram and $F$ feature histograms. Under an equal split, the probability that Laplace noise eliminates the minority count $m$ is exactly $\tfrac12 e^{-x}$ with $x=m\varepsilon/(2(F+1))$; simulations matched this to within \elimMaxDiff{} in \nElimConditions{} settings. Keeping it below $\alpha$ requires $m\ge 2(F+1)\ln(1/(2\alpha))/\varepsilon$, about 97 minority records for $F=20$, $\varepsilon=1$ and $\alpha=0.05$. Single-class synthetic datasets are a downstream symptom whose frequency also depends on the synthetic sample size and the smoothing constant: on chronic kidney disease at $\varepsilon=1$ the minority count was eliminated with probability \ckdElimOne, while single-class samples fell from \ckdCollapseOneX{} to \ckdCollapseTwentyX{} as the synthetic sample grew twentyfold. A closed-form approximation predicted single-class rates across six public clinical datasets ($r=\cfR$, slope \cfSlope). Giving half the budget to the class histogram reduced class-proportion error but increased feature-marginal error on all six datasets and lowered synthetic-data AUROC in \pairedBWorse{} of \pairedBTotal{} comparisons. At these sample sizes, synthetic-only training rarely beat a no-information baseline. The same reasoning suggests a substantial elimination risk for the Gaussian one-way class measurement in MST.
 \end{abstract}
+
+\noindent\textbf{Keywords:} differential privacy; synthetic data; class imbalance; clinical data; privacy budget allocation; small datasets
 
 \section{Introduction}
 Synthetic data generated under differential privacy (DP) \cite{dwork2006,dworkroth} is increasingly proposed as a way to share clinical data while protecting patients \cite{hernandez2025,ghasemizade2026}. Many clinical datasets are small: a single-centre study may contain a few hundred records, and subgroup or early-stage analyses only tens. In this regime every noisy measurement a DP synthesizer releases consumes part of a fixed budget, and the noise can be large relative to the counts it protects.
@@ -178,6 +183,9 @@ We study one synthesizer family, class-conditional independent histograms; MST a
 \section{Conclusion}
 Under an equal privacy-budget split, the probability that class-conditional histogram synthesis eliminates the minority class count is exactly $\tfrac12 e^{-x}$, and at clinical sample sizes $x$ is often small. Single-class synthetic datasets are a visible but design-dependent symptom of this elimination. Preventing elimination by reallocating budget lowers feature fidelity, and synthetic-only training at these sizes rarely retains useful signal. The quantity $x$ costs nothing to compute and should be checked before generating data.
 
+\section*{Acknowledgements}
+The author thanks the contributors of the UCI Machine Learning Repository datasets used in this study for making them publicly available.
+
 \section*{Data and code availability}
 All datasets are available from the UCI Machine Learning Repository under CC BY 4.0. Code, fixed bins, split definitions and result files: \url{https://github.com/AmalakantiSivaRamaSuryaNandh/dp-minority-elimination}, archived as version 1.0 at \url{https://doi.org/10.5281/zenodo.24940909}.
 
@@ -188,47 +196,12 @@ All datasets are available from the UCI Machine Learning Repository under CC BY 
 \textbf{Author contributions.} The sole author conceived the study, ran all experiments, analysed the results and prepared the manuscript with the AI assistance described below.\\
 \textbf{Use of AI tools.} AI assistants (Claude, ChatGPT, OpenAI Codex and Meta AI) were used for code generation, suggestions for analyses, derivation and checking of mathematical results, literature search, and drafting and editing of text. The author ran all experiments on his own computer, verified every result against the saved outputs, made the final decisions on study design and content, and takes full responsibility for the manuscript.
 
-\begin{thebibliography}{99}
-\bibitem{dwork2006} C. Dwork, F. McSherry, K. Nissim and A. Smith. Calibrating noise to sensitivity in private data analysis. Theory of Cryptography Conference, 2006.
-\bibitem{dworkroth} C. Dwork and A. Roth. The algorithmic foundations of differential privacy. Foundations and Trends in Theoretical Computer Science, 9(3--4):211--407, 2014.
-\bibitem{bun2016} M. Bun and T. Steinke. Concentrated differential privacy: simplifications, extensions, and lower bounds. Theory of Cryptography Conference, 2016.
-\bibitem{privbayes} J. Zhang, G. Cormode, C. M. Procopiuc, D. Srivastava and X. Xiao. PrivBayes: private data release via Bayesian networks. ACM Transactions on Database Systems, 42(4):25:1--25:41, 2017. \url{https://doi.org/10.1145/3134428}
-\bibitem{mst} R. McKenna, G. Miklau and D. Sheldon. Winning the NIST contest: a scalable and general approach to differentially private synthetic data. Journal of Privacy and Confidentiality, 11(3), 2021.
-\bibitem{privsyn} Z. Zhang, T. Wang, N. Li, J. Honorio, M. Backes, S. He, J. Chen and Y. Zhang. PrivSyn: differentially private data synthesis. USENIX Security Symposium, 2021.
-\bibitem{aim} R. McKenna, B. Mullins, D. Sheldon and G. Miklau. AIM: an adaptive and iterative mechanism for differentially private synthetic data. Proceedings of the VLDB Endowment, 15(11):2599--2612, 2022. \url{https://doi.org/10.14778/3551793.3551817}
-\bibitem{ping2017} H. Ping, J. Stoyanovich and B. Howe. DataSynthesizer: privacy-preserving synthetic datasets. International Conference on Scientific and Statistical Database Management (SSDBM), 2017.
-\bibitem{dpfy} N. Ponomareva et al. How to DP-fy your data: a practical guide to generating synthetic data with differential privacy. Journal of Artificial Intelligence Research, 86, Article 17, 2026. \url{https://doi.org/10.1613/jair.1.21111}
-\bibitem{chen2025bench} K. Chen, X. Li, C. Gong, R. McKenna and T. Wang. Benchmarking differentially private tabular data synthesis. Proceedings of the ACM on Management of Data, 3(6), 2025.
-\bibitem{hernandez2025} M. Hernandez, P. A. Osorio-Marulanda, M. Catalina, L. Loinaz, G. Epelde and N. Aginako. Comprehensive evaluation framework for synthetic tabular data in health: fidelity, utility and privacy analysis of generative models with and without privacy guarantees. Frontiers in Digital Health, 2025. \url{https://doi.org/10.3389/fdgth.2025.1576290}
-\bibitem{ghasemizade2026} M. Ghasemizade, J. Lovato, C. M. Danforth, P. S. Dodds, L. S. P. Bloomfield, M. Price, Team LEMURS and J. P. Near. AIM high, stay private: differentially private synthetic data enables public release of behavioral health information with high utility. JAMIA Open, 9(2):ooag066, 2026. \url{https://doi.org/10.1093/jamiaopen/ooag066}
-\bibitem{montoya2024} I. Montoya Perez, P. Movahedi, V. Nieminen, A. Airola and T. Pahikkala. Does differentially private synthetic data lead to synthetic discoveries? Methods of Information in Medicine, 63(01/02):35--51, 2024. \url{https://doi.org/10.1055/a-2385-1355}
-\bibitem{ganev2022} G. Ganev, B. Oprisanu and E. De Cristofaro. Robin Hood and Matthew effects: differential privacy has disparate impact on synthetic data. Proceedings of the 39th International Conference on Machine Learning, PMLR 162:6944--6959, 2022.
-\bibitem{ganevdomain} G. Ganev, M. S. M. S. Annamalai, S. Mahiou and E. De Cristofaro. Understanding the impact of data domain extraction on synthetic data privacy. arXiv:2504.08254, 2025.
-\bibitem{fairimpact} B. Bullwinkel, K. Grabarz, L. Ke, S. Gong, C. Tanner and J. Allen. Evaluating the fairness impact of differentially private synthetic data. arXiv:2205.04321, 2022.
-\bibitem{dpimbalance} L. Rosenblatt, Y. Lut, E. Turok, M. Avella Medina and R. Cummings. Differential privacy under class imbalance: methods and empirical insights. Proceedings of the 42nd International Conference on Machine Learning, PMLR 267:52065--52109, 2025.
-\bibitem{rosenblatt2023} L. Rosenblatt, J. Stoyanovich and C. Musco. A simple and practical method for reducing the disparate impact of differential privacy. Proceedings of the AAAI Conference on Artificial Intelligence, 38(19):21554--21562, 2024. \url{https://doi.org/10.1609/aaai.v38i19.30153}
-\bibitem{nist} J. Near, D. Darais, N. Lefkovitz and G. Howarth. Guidelines for evaluating differential privacy guarantees. NIST SP 800-226, 2025. \url{https://doi.org/10.6028/NIST.SP.800-226}
-\bibitem{vanness} M. Van Ness, T. M. Bosschieter, R. Halpin-Gregorio and M. Udell. The missing indicator method: from low to high dimensions. Proceedings of the 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining, 5004--5015, 2023.
-\bibitem{groenwold} R. H. H. Groenwold. Informative missingness in electronic health record systems: the curse of knowing. Diagnostic and Prognostic Research, 4:8, 2020. \url{https://doi.org/10.1186/s41512-020-00077-0}
-\bibitem{omnisynth} A. Zhu, O. Doremus, A. Guerra-Adames, M. Avalos-Fernandez, E. Lagarde, C. Gil-Jardin\'e and V. Jouhet. OmniSynth: a meta-evaluation framework for benchmarking the quality of missingness-inclusive synthetic health data. BIBM 2026 ARRL-Health Workshop; arXiv:2611.11888, 2026.
-\bibitem{ckd} L. Rubini, P. Soundarapandian and P. Eswaran. Chronic Kidney Disease [Dataset]. UCI Machine Learning Repository, 2015. \url{https://doi.org/10.24432/C5G020}
-\bibitem{heartdisease} A. Janosi, W. Steinbrunn, M. Pfisterer and R. Detrano. Heart Disease [Dataset]. UCI Machine Learning Repository, 1989. \url{https://doi.org/10.24432/C52P4X}
-\bibitem{heartfailure} Heart Failure Clinical Records [Dataset]. UCI Machine Learning Repository, 2020. \url{https://doi.org/10.24432/C5Z89R}
-\bibitem{chicco2020} D. Chicco and G. Jurman. Machine learning can predict survival of patients with heart failure from serum creatinine and ejection fraction alone. BMC Medical Informatics and Decision Making, 20:16, 2020. \url{https://doi.org/10.1186/s12911-020-1023-5}
-\bibitem{ilpd} B. Ramana and N. Venkateswarlu. ILPD (Indian Liver Patient Dataset) [Dataset]. UCI Machine Learning Repository, 2022. \url{https://doi.org/10.24432/C5D02C}
-\bibitem{hepatitis} Hepatitis [Dataset]. UCI Machine Learning Repository, 1983. \url{https://doi.org/10.24432/C5Q59J}
-\bibitem{cervical} K. Fernandes, J. Cardoso and J. Fernandes. Cervical Cancer (Risk Factors) [Dataset]. UCI Machine Learning Repository, 2017. \url{https://doi.org/10.24432/C5Z310}
-\end{thebibliography}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
 
-\clearpage
 \appendix
 \section{Additional results}
-\begin{sidewaystable}
-\centering\small
-\caption{Random-forest AUROC on the test set, mean over data seeds with 95\% bootstrap interval over data seeds (chronic kidney disease from the original run).}
-\label{tab:aurocrf}
-\resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci_RF.tex}}
-\end{sidewaystable}
+
 
 \begin{table}[h]
 \centering\small
@@ -249,5 +222,12 @@ Cervical cancer (biopsy) & \noInfoBrierCervical \\
 \end{table}
 
 \input{tables/missing_by_class_ckd.tex}
+
+\begin{sidewaystable}
+\centering\small
+\caption{Random-forest AUROC on the test set, mean over data seeds with 95\% bootstrap interval over data seeds (chronic kidney disease from the original run).}
+\label{tab:aurocrf}
+\resizebox{\linewidth}{!}{\input{tables/table_utility_auroc_ci_RF.tex}}
+\end{sidewaystable}
 
 \end{document}

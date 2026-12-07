@@ -36,8 +36,8 @@ We make four contributions.
 \begin{itemize}
 \item We show that, under an equal budget split, the probability that noise eliminates the minority class count is exactly $\tfrac12 e^{-x}$, where $x$ is the minority count divided by the noise scale of the class histogram, and turn this into a pre-generation sample-size check.
 \item We separate this mechanism-level event from its downstream symptom, single-class synthetic data, give a closed-form approximation for the latter, and show how it depends on synthetic sample size and smoothing.
-\item We show that when both class counts are small relative to the noise, released class proportions become close to uniform, which links the two directions of distortion reported in prior work to the values of $x$ for the two classes.
-\item We measure the cost of preventing elimination by reallocating budget, and extend the analysis to Gaussian mechanisms with a testable prediction for MST.
+\item We show that when both class counts are small relative to the noise, the released class proportions become close to uniform, linking the two directions of distortion reported in previous work to the values of $x$ for the two classes.
+\item We measure the cost of preventing elimination by reallocating budget and extend the analysis to Gaussian mechanisms with a testable prediction for MST.
 \end{itemize}
 
 \section{Background and related work}
@@ -202,7 +202,6 @@ All datasets are available from the UCI Machine Learning Repository under CC BY 
 \clearpage
 \appendix
 \section{Additional results}
-
 
 \begin{table}[h]
 \centering\small

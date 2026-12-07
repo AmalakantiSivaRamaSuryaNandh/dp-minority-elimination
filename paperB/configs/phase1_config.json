@@ -1,0 +1,399 @@
+{
+  "label_1": "positive class as coded by the pipeline",
+  "datasets": {
+    "ckd": {
+      "features": [
+        "age",
+        "bp",
+        "bgr",
+        "bu",
+        "sc",
+        "sod",
+        "pot",
+        "hemo",
+        "pcv",
+        "wbcc",
+        "rbcc",
+        "sg",
+        "al",
+        "su",
+        "rbc",
+        "pc",
+        "pcc",
+        "ba",
+        "htn",
+        "dm",
+        "cad",
+        "appet",
+        "pe",
+        "ane"
+      ],
+      "domains": [
+        13,
+        11,
+        13,
+        11,
+        11,
+        21,
+        10,
+        11,
+        11,
+        11,
+        11,
+        7,
+        8,
+        8,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "domain_source": "paper4/colab/data/bins.json (run_paperB size rule)",
+      "fractions": {
+        "0.1": {
+          "n": 24,
+          "n_pos": 15
+        },
+        "0.25": {
+          "n": 60,
+          "n_pos": 38
+        },
+        "0.5": {
+          "n": 120,
+          "n_pos": 75
+        },
+        "1.0": {
+          "n": 240,
+          "n_pos": 150
+        }
+      },
+      "count_source": {
+        "0.1": "collapse_theory_vs_observed.csv (m_minority; n assumed 240*fraction)",
+        "0.25": "collapse_theory_vs_observed.csv (m_minority; n assumed 240*fraction)",
+        "0.5": "collapse_theory_vs_observed.csv (m_minority; n assumed 240*fraction)",
+        "1.0": "collapse_theory_vs_observed.csv (m_minority; n assumed 240*fraction)"
+      }
+    },
+    "heart_disease": {
+      "features": [
+        "age",
+        "trestbps",
+        "chol",
+        "thalach",
+        "oldpeak",
+        "sex",
+        "cp",
+        "fbs",
+        "restecg",
+        "exang",
+        "slope",
+        "ca",
+        "thal"
+      ],
+      "domains": [
+        12,
+        11,
+        13,
+        11,
+        9,
+        4,
+        6,
+        4,
+        5,
+        4,
+        5,
+        6,
+        5
+      ],
+      "domain_source": "run_paperB.load",
+      "fractions": {
+        "0.1": {
+          "n": 18,
+          "n_pos": 8,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.25": {
+          "n": 45,
+          "n_pos": 21,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.5": {
+          "n": 91,
+          "n_pos": 42,
+          "distinct_pairs_across_seeds": 1
+        },
+        "1.0": {
+          "n": 181,
+          "n_pos": 83,
+          "distinct_pairs_across_seeds": 1
+        }
+      },
+      "count_source": "results/run_level.csv"
+    },
+    "heart_failure": {
+      "features": [
+        "age",
+        "creatinine_phosphokinase",
+        "ejection_fraction",
+        "platelets",
+        "serum_creatinine",
+        "serum_sodium",
+        "anaemia",
+        "diabetes",
+        "high_blood_pressure",
+        "sex",
+        "smoking"
+      ],
+      "domains": [
+        12,
+        9,
+        9,
+        9,
+        9,
+        8,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "domain_source": "run_paperB.load",
+      "fractions": {
+        "0.1": {
+          "n": 18,
+          "n_pos": 6,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.25": {
+          "n": 44,
+          "n_pos": 14,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.5": {
+          "n": 89,
+          "n_pos": 29,
+          "distinct_pairs_across_seeds": 1
+        },
+        "1.0": {
+          "n": 179,
+          "n_pos": 58,
+          "distinct_pairs_across_seeds": 1
+        }
+      },
+      "count_source": "results/run_level.csv"
+    },
+    "ilpd": {
+      "features": [
+        "Age",
+        "TB",
+        "DB",
+        "Alkphos",
+        "Sgpt",
+        "Sgot",
+        "TP",
+        "ALB",
+        "AG_Ratio",
+        "Gender"
+      ],
+      "domains": [
+        11,
+        11,
+        9,
+        8,
+        9,
+        9,
+        8,
+        8,
+        8,
+        4
+      ],
+      "domain_source": "run_paperB.load",
+      "fractions": {
+        "0.1": {
+          "n": 34,
+          "n_pos": 24,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.25": {
+          "n": 85,
+          "n_pos": 61,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.5": {
+          "n": 171,
+          "n_pos": 122,
+          "distinct_pairs_across_seeds": 1
+        },
+        "1.0": {
+          "n": 342,
+          "n_pos": 244,
+          "distinct_pairs_across_seeds": 1
+        }
+      },
+      "count_source": "results/run_level.csv"
+    },
+    "hepatitis": {
+      "features": [
+        "AGE",
+        "BILIRUBIN",
+        "ALK_PHOSPHATE",
+        "SGOT",
+        "ALBUMIN",
+        "PROTIME",
+        "SEX",
+        "STEROID",
+        "ANTIVIRALS",
+        "FATIGUE",
+        "MALAISE",
+        "ANOREXIA",
+        "LIVER_BIG",
+        "LIVER_FIRM",
+        "SPLEEN_PALPABLE",
+        "SPIDERS",
+        "ASCITES",
+        "VARICES",
+        "HISTOLOGY"
+      ],
+      "domains": [
+        10,
+        8,
+        7,
+        8,
+        8,
+        6,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "domain_source": "run_paperB.load",
+      "fractions": {
+        "0.25": {
+          "n": 23,
+          "n_pos": 5,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.5": {
+          "n": 46,
+          "n_pos": 10,
+          "distinct_pairs_across_seeds": 1
+        },
+        "1.0": {
+          "n": 93,
+          "n_pos": 20,
+          "distinct_pairs_across_seeds": 1
+        }
+      },
+      "count_source": "results/run_level.csv"
+    },
+    "cervical_cancer": {
+      "features": [
+        "Age",
+        "Number of sexual partners",
+        "First sexual intercourse",
+        "Num of pregnancies",
+        "Smokes (years)",
+        "Smokes (packs/year)",
+        "Hormonal Contraceptives (years)",
+        "IUD (years)",
+        "STDs (number)",
+        "STDs: Number of diagnosis",
+        "STDs: Time since first diagnosis",
+        "STDs: Time since last diagnosis",
+        "Smokes",
+        "Hormonal Contraceptives",
+        "IUD",
+        "STDs",
+        "STDs:condylomatosis",
+        "STDs:cervical condylomatosis",
+        "STDs:vaginal condylomatosis",
+        "STDs:vulvo-perineal condylomatosis",
+        "STDs:syphilis",
+        "STDs:pelvic inflammatory disease",
+        "STDs:genital herpes",
+        "STDs:molluscum contagiosum",
+        "STDs:AIDS",
+        "STDs:HIV",
+        "STDs:Hepatitis B",
+        "STDs:HPV",
+        "Dx:Cancer",
+        "Dx:CIN",
+        "Dx:HPV",
+        "Dx"
+      ],
+      "domains": [
+        10,
+        8,
+        8,
+        7,
+        6,
+        6,
+        6,
+        6,
+        5,
+        4,
+        6,
+        6,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "domain_source": "run_paperB.load",
+      "fractions": {
+        "0.1": {
+          "n": 50,
+          "n_pos": 3,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.25": {
+          "n": 125,
+          "n_pos": 8,
+          "distinct_pairs_across_seeds": 1
+        },
+        "0.5": {
+          "n": 250,
+          "n_pos": 16,
+          "distinct_pairs_across_seeds": 1
+        },
+        "1.0": {
+          "n": 501,
+          "n_pos": 32,
+          "distinct_pairs_across_seeds": 1
+        }
+      },
+      "count_source": "results/run_level.csv"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-﻿"""Completeness audit for the Paper B manuscript package."""
+"""Completeness audit for the Paper B manuscript package."""
 import hashlib, re
 from pathlib import Path
 import matplotlib.image as mpimg
@@ -38,7 +38,7 @@ say(f"  -- labels never referenced: {sorted(labels - refs) or 'none'}")
 
 say("\n=== 4. CITATIONS ===")
 cites = {k.strip() for g in re.findall(r"\\cite\{([^}]+)\}", tex) for k in g.split(",")}
-bib = set(re.findall(r"\\bibitem\{([^}]+)\}", tex))
+bibf = P / "manuscript" / "references.bib"; bib = set(re.findall(r"\\bibitem\{([^}]+)\}", tex)) | (set(re.findall(r"@\w+\{([^,\s]+),", bibf.read_text(encoding="utf-8"))) if bibf.exists() else set())
 say(f"  {ok(not (cites - bib))}cited but not in bibliography: {sorted(cites - bib) or 'none'}")
 say(f"  {ok(not (bib - cites))}in bibliography but never cited: {sorted(bib - cites) or 'none'}")
 

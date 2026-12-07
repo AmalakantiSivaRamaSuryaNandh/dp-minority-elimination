@@ -1,0 +1,47 @@
+{
+  "script": "code/consistency_sim3.py",
+  "script_sha256": "6096a9259f16cb216fd81446794c806b27984389877202e8a70814695c4d8c7f",
+  "git_head_at_run": "3d2db77ed0623fcf4ec3aedb3a4f26e93de23ecd",
+  "config": "configs/phase1_config.json",
+  "config_sha256": "9665f423e886e6db66e96326117652eee19b4291f0f5cc0c1a213ffe64521646",
+  "args": {
+    "test": false,
+    "draws": 20000,
+    "post_draws": 1000,
+    "seed": 20261208,
+    "out": "results/consistency_sim3.csv"
+  },
+  "allocations": {
+    "A": null,
+    "f0.10": 0.1,
+    "f0.20": 0.2,
+    "B": 0.5
+  },
+  "epsilons": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "smoothing": [
+    0.5,
+    0.0
+  ],
+  "stress_n1": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "posterior_max_n": 250,
+  "seed_rule": "default_rng([seed, dataset, fraction, alloc, eps, n1, stress])",
+  "python": "3.12.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.1.0",
+  "matplotlib": "3.11.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "runtime_s": 534.8,
+  "output": "results\\consistency_sim3.csv"
+}
